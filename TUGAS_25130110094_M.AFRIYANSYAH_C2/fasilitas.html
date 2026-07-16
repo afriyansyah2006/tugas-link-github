@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampus Nusantara - Fasilitas Modern</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #0d1b2a, #010811);
+            color: #e0e1dd;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Unique Navbar */
+        header {
+            background: rgba(13, 27, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #4cc9f0;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: #abc4ff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:hover, nav a.active {
+            color: #4cc9f0;
+        }
+
+        /* Indicator Garis Bawah Kreatif */
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #4cc9f0;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        /* Main Content & Grid */
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #4cc9f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section p {
+            color: #8a99ad;
+        }
+
+        /* Glassmorphism Cards Container */
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* Unique Floating Card Design */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efek Glow & Angka Unik di Latar Belakang Card */
+        .card::before {
+            content: attr(data-number);
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-size: 7rem;
+            font-weight: 900;
+            color: rgba(76, 201, 240, 0.03);
+            z-index: 0;
+            transition: color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(76, 201, 240, 0.1);
+            border-color: rgba(76, 201, 240, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card:hover::before {
+            color: rgba(76, 201, 240, 0.08);
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Dot dekorasi warna cyan */
+        .card h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #4cc9f0;
+            border-radius: 50%;
+            margin-right: 10px;
+            box-shadow: 0 0 8px #4cc9f0;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #b0bbcb;
+        }
+
+        /* Footer Modern */
+        footer {
+            background: #060d16;
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">UTB</div>
+            <nav>
+                <a href="index.html">Beranda</a>
+                <a href="prodi.html">Prodi</a>
+                <a href="fasilitas.html" class="active">Fasilitas</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h1>Fasilitas Masa Depan</h1>
+            <p>Ekosistem modern Universitas Teknologi Banten untuk mendukung riset, kreativitas, dan inovasi tanpa batas.</p>
+        </section>
+
+        <section class="facility-grid">
+            
+            <div class="card" data-number="01">
+                <div class="card-content">
+                    <h3>Superkomputer AI</h3>
+                    <p>Laboratorium performa tinggi berspesifikasi mutakhir. Dirancang khusus untuk komputasi berat, riset AI deep learning, dan rendering grafis 3D secara real-time.</p>
+                </div>
+            </div>
+
+            <div class="card" data-number="02">
+                <div class="card-content">
+                    <h3>Digital Library</h3>
+                    <p>Gerbang pengetahuan tanpa batas dengan akses gratis ke jutaan jurnal internasional terkemuka, dataset global, dan e-book yang bisa diakses kapan saja dan di mana saja.</p>
+                </div>
+            </div>
+
+            <div class="card" data-number="03">
+                <div class="card-content">
+                    <h3>Aero Sport Center</h3>
+                    <p>Pusat kebugaran dan olahraga modern dalam ruangan. Menampilkan lapangan futsal, basket standar turnamen, dan area gym komplit untuk menjaga stamina para inovator.</p>
+                </div>
+            </div>
+
+            <div class="card" data-number="04">
+                <div class="card-content">
+                    <h3>Smart Classroom</h3>
+                    <p>Ruang kelas interaktif berbasis IoT dengan proyektor laser pintar, papan sentuh digital, dan tata udara adaptif untuk kenyamanan belajar kolaboratif yang maksimal.</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 UNIVERSITAS TEKNOLOGI BANTEN. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
